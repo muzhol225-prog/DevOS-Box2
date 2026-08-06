@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+node_modules/
+dist/
+
+# Private keys must never be committed. Only the Decision Gateway public key is allowed.
+*.pem
+!config/decision-gateway-public-key.pem
