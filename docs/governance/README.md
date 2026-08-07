@@ -11,6 +11,7 @@
 | PROCESS EXECUTION PLAN | v1.0 | APPROVED (закон процесса) | `docs/governance/PROCESS-EXECUTION-PLAN-v1.0.md` |
 | EXECUTOR ASSIGNMENT PLAN | — | APPROVED | `docs/governance/EXECUTOR-ASSIGNMENT-PLAN.md` |
 | ROADMAP | — | Справочный документ | `docs/governance/DEVOS-FACTORY-ROADMAP.md` |
+| OWNER DECISION — BOX-02-04 v2 | — | APPROVED (решение Owner) | `docs/governance/OWNER-DECISION-BOX-02-04-v2.md` |
 
 Все документы, кроме TS-BOX-CORE-001 (уже находится в `docs/architecture/` с прошлого цикла), размещены в этой папке впервые — как фиксация уже утверждённых, дословно перенесённых текстов, без реконструкции и без изменений содержания.
 
