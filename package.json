@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "node --import tsx --test tests/decision-gateway/**/*.test.ts"
+    "test": "node --import tsx --test tests/decision-gateway/**/*.test.ts tests/database/**/*.test.ts"
   },
   "dependencies": {
     "canonicalize": "3.0.0"

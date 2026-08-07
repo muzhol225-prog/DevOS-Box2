@@ -11,6 +11,9 @@ services:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # BOX-02-03B: enforce SCRAM-SHA-256 on local/loopback connections and
+      # prevent the file from being modified from inside the container.
+      - ./database/postgres/pg_hba.conf:/var/lib/postgresql/data/pg_hba.conf:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
