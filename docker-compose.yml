@@ -11,9 +11,16 @@ services:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      # BOX-02-03B: enforce SCRAM-SHA-256 on local/loopback connections and
-      # prevent the file from being modified from inside the container.
-      - ./database/postgres/pg_hba.conf:/var/lib/postgresql/data/pg_hba.conf:ro
+      # BOX-02-03B: enforce SCRAM-SHA-256 on local/loopback connections.
+      # Mounted read-only OUTSIDE the data dir (/etc/postgresql) so the image
+      # entrypoint's chown on /var/lib/postgresql/data is not blocked, and
+      # pointed to via `hba_file` so the file cannot be modified from inside
+      # the container.
+      - ./database/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    command:
+      - postgres
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s

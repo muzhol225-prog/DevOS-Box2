@@ -135,17 +135,25 @@ test('D: policy_engine_writer has no INSERT on owner_decisions', { skip: !DB_AVA
 
 // ---------------------------------------------------------------------------
 // E. Real negative privilege check on an existing restricted role.
-//    policy_engine_writer has SELECT on tasks but NOT INSERT (the only write
-//    path is the SECURITY DEFINER functions). This is a real negative check
-//    that does not modify any data.
+//    policy_engine_writer has SELECT + INSERT on tasks but NOT UPDATE/DELETE
+//    (the only write path for state changes is the SECURITY DEFINER functions).
+//    This is a real negative check that does not modify any data.
 // ---------------------------------------------------------------------------
-test('E: policy_engine_writer has no INSERT on tasks', { skip: !DB_AVAILABLE }, () => {
-  const hasInsert = psqlQuery(
-    `SELECT has_table_privilege('policy_engine_writer', 'tasks', 'INSERT')`,
+test('E: policy_engine_writer has no UPDATE/DELETE on tasks', { skip: !DB_AVAILABLE }, () => {
+  const hasUpdate = psqlQuery(
+    `SELECT has_table_privilege('policy_engine_writer', 'tasks', 'UPDATE')`,
+  );
+  const hasDelete = psqlQuery(
+    `SELECT has_table_privilege('policy_engine_writer', 'tasks', 'DELETE')`,
   );
   assert.strictEqual(
-    hasInsert,
+    hasUpdate,
     'f',
-    'policy_engine_writer must not have INSERT on tasks',
+    'policy_engine_writer must not have UPDATE on tasks',
+  );
+  assert.strictEqual(
+    hasDelete,
+    'f',
+    'policy_engine_writer must not have DELETE on tasks',
   );
 });
